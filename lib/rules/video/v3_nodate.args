@@ -38,6 +38,6 @@ m2t
 -ext+
 ts
 -if
-$MIMEType =~ /^video\// and (not $CreateDate and not $FileModifyDate)
+$MIMEType =~ /^video\// and $FileModifyDate !~ /[1-9]/ and ($CreateDate !~ /[1-9]/ or $CreateDate =~ /^0000/ or $CreateDate =~ /^1904:01:01 00:00:00/)
 -Directory<Movies/NoDate/${GeolocationCountryNvl;s/[\\\/:*?"<>|]/_/g}/${GeolocationRegion;s/[\\\/:*?"<>|]/_/g}/${GeolocationCity;s/[\\\/:*?"<>|]/_/g}/${MakeNvl;s/[\\\/:*?"<>|]/_/g}
 -FileName<00000000_000000%-c.%e

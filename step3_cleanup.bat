@@ -32,9 +32,18 @@ call "%LIB%log_lib.bat" put "Start: %DATE% %TIME%"
 call "%LIB%log_lib.bat" put "===================================="
 call "%LIB%log_lib.bat" put ""
 
-if exist "%PHOTOS%"   call :cleanup_folder "%PHOTOS%"   "Photos"
-if exist "%MOVIES%"   call :cleanup_folder "%MOVIES%"   "Movies"
-if exist "%UNSORTED%" call :cleanup_folder "%UNSORTED%" "Unsorted"
+if exist "%PHOTOS%" (
+    call :cleanup_folder "%PHOTOS%" "Photos"
+    if errorlevel 1 exit /b 1
+)
+if exist "%MOVIES%" (
+    call :cleanup_folder "%MOVIES%" "Movies"
+    if errorlevel 1 exit /b 1
+)
+if exist "%UNSORTED%" (
+    call :cleanup_folder "%UNSORTED%" "Unsorted"
+    if errorlevel 1 exit /b 1
+)
 
 REM ==== Footer ====
 call "%LIB%log_lib.bat" put "===================================="
@@ -57,6 +66,10 @@ set "_LABEL=%~2"
 call "%LIB%log_lib.bat" put "[%_LABEL%] Removing empty folders"
 set LOG_CMD=powershell -NoProfile -ExecutionPolicy Bypass -File "%LIB%cleanup_folder.ps1" -Target "%_TARGET%"
 call "%LIB%log_lib.bat" exec
+if errorlevel 1 (
+    call "%LIB%log_lib.bat" fail "Error: Failed to remove empty folders in %_LABEL%."
+    exit /b 1
+)
 call "%LIB%log_lib.bat" put "[%_LABEL%] Done"
 call "%LIB%log_lib.bat" put ""
 exit /b 0

@@ -22,6 +22,6 @@ sketch
 -ext+
 k25
 -if
-$MIMEType =~ /^image\// and (not $DateTimeOriginal and not $CreateDate and not $FileModifyDate)
+$MIMEType =~ /^image\// and $DateTimeOriginal !~ /[1-9]/ and $CreateDate !~ /[1-9]/ and $FileModifyDate !~ /[1-9]/
 -Directory<Photos/NoDate/${GeolocationCountryNvl;s/[\\\/:*?"<>|]/_/g}/${GeolocationRegion;s/[\\\/:*?"<>|]/_/g}/${GeolocationCity;s/[\\\/:*?"<>|]/_/g}/${ModelNvl;s/[\\\/:*?"<>|]/_/g}
 -FileName<00000000_000000%-c.%e
