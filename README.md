@@ -68,7 +68,7 @@ Place the `MediaOrganizer/` folder next to your data folders:
 | `step1_dedupe.bat` | Remove duplicate files (exact hash keeps oldest; similar-image prompt is skipped by `run_all.bat`) |
 | `step2_organize.bat` | Sort photos and videos by metadata |
 | `step3_cleanup.bat` | Remove empty folders |
-| `step4_lowercase.bat` | Lowercase all filenames |
+| `step4_lowercase.bat` | Lowercase visible filenames; hidden files and files under hidden folders are skipped |
 
 Logs are saved under `MediaOrganizer/logs/` as `yyyyMMdd_HHmmss_<script>.log`. `run_all.bat` writes one file for the whole run. Logs are not committed.
 
